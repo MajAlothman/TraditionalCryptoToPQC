@@ -1,0 +1,40 @@
+services:
+  nginx:
+    build: ./nginx
+    ports:
+      - "8443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - flask
+
+  flask:
+    build: ./app
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: demo
+      DB_USER: demo
+      DB_PASSWORD: demo
+      DB_SSLMODE: verify-ca
+      DB_SSLROOTCERT: /certs/ca.crt
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      - postgres
+
+  postgres:
+    build: ./postgres
+    environment:
+      POSTGRES_DB: demo
+      POSTGRES_USER: demo
+      POSTGRES_PASSWORD: demo
+    volumes:
+      - ./certs:/certs:ro
+    command: >
+      postgres
+        -c ssl=on
+        -c ssl_cert_file=/var/lib/postgresql/server.crt
+        -c ssl_key_file=/var/lib/postgresql/server.key
+        -c ssl_ca_file=/var/lib/postgresql/ca.crt
+        -c hba_file=/etc/postgresql/pg_hba.conf

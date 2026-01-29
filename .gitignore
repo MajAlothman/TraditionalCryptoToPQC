@@ -1,0 +1,37 @@
+# Generated certificates (regenerate with certs/generate-certs.sh)
+**/certs/*.crt
+**/certs/*.key
+**/certs/*.pem
+**/certs/*.csr
+**/certs/*.srl
+
+# Test/verification output
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+
+# Environment files
+.env
+.env.*
+
+# Claude Code
+CLAUDE.md
+
+# GEMINI CLI
+GEMINI.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
